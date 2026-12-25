@@ -1,0 +1,40 @@
+{
+  "name": "banzai-cleanfood",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "cf:dev": "wrangler pages dev dist --d1=DB --r2=FILES_BUCKET --port 8788",
+    "db:migrate:local": "wrangler d1 execute banzai-cleanfood-db --local --file=./migrations/0001_init.sql",
+    "db:seed:local": "wrangler d1 execute banzai-cleanfood-db --local --file=./migrations/0002_seed.sql",
+    "db:migrate:remote": "wrangler d1 execute banzai-cleanfood-db --remote --file=./migrations/0001_init.sql",
+    "db:seed:remote": "wrangler d1 execute banzai-cleanfood-db --remote --file=./migrations/0002_seed.sql"
+  },
+  "dependencies": {
+    "hono": "^5.0.5",
+    "lucide-react": "^1.96.0",
+    "promptpay-qr": "^0.5.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
