@@ -71,6 +71,8 @@ export interface OrderCartItem {
   name: string;
   qty: number;
   unitPrice: number;
+  deliveryPrice?: number;
+  imageUrl?: string;
   calories: number;
   proteinG: number;
   carbG: number;

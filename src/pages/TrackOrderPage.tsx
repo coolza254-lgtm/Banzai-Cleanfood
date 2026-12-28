@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Copy, MessageCircle, RefreshCw, Sparkles } from 'lucide-react';
+import { Link, useLocation, useParams } from 'react-router-dom';
+import { ArrowLeft, Check, CheckCircle2, Copy, MessageCircle, RefreshCw, Sparkles } from 'lucide-react';
 import { api } from '../lib/api';
 import { buildLineOaChatUrl, buildLineOrderSummary } from '../lib/lineSummary';
 import type { CustomerLoyalty, OrderRecord, OrderStatus, ShopSettings } from '../types';
@@ -15,6 +15,8 @@ const STATUS_STEPS: Array<{ key: OrderStatus; label: string; desc: string }> = [
 
 export function TrackOrderPage() {
   const { orderCode = '' } = useParams();
+  const location = useLocation();
+  const justCreated = Boolean((location.state as { justCreated?: boolean } | null)?.justCreated);
   const [order, setOrder] = useState<OrderRecord | null>(null);
   const [loyalty, setLoyalty] = useState<CustomerLoyalty | null>(null);
   const [settings, setSettings] = useState<ShopSettings | null>(null);
@@ -57,7 +59,7 @@ export function TrackOrderPage() {
   };
 
   return (
-    <div className="store-shell" style={{ paddingBottom: 40 }}>
+    <div className="store-shell" style={{ paddingBottom: 40, maxWidth: 680 }}>
       <header className="store-header">
         <Link to="/" className="btn btn-secondary btn-sm">
           <ArrowLeft size={16} /> หน้าเมนู
@@ -69,6 +71,27 @@ export function TrackOrderPage() {
       </header>
 
       <main className="stack" style={{ padding: '14px 16px' }}>
+        {justCreated && order && (
+          <section
+            className="card row"
+            style={{
+              background: 'var(--green-50)',
+              borderColor: 'var(--green-100)',
+              color: 'var(--green-700)',
+              gap: 12,
+            }}
+          >
+            <CheckCircle2 size={28} style={{ flexShrink: 0 }} />
+            <div>
+              <strong style={{ display: 'block', fontSize: '1.05rem' }}>
+                สั่งซื้อสำเร็จแล้ว! ขอบคุณที่อุดหนุน Banzai Clean Food
+              </strong>
+              <span style={{ fontSize: '0.88rem' }}>
+                กดปุ่ม &ldquo;ส่งสรุปออเดอร์เข้า LINE OA&rdquo; ด้านล่างเพื่อให้ร้านยืนยันออเดอร์ได้รวดเร็วยิ่งขึ้น
+              </span>
+            </div>
+          </section>
+        )}
         {loading && <div className="card">กำลังโหลดสถานะออเดอร์...</div>}
         {error && (
           <div className="card" style={{ color: 'var(--red-600)' }}>
